@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   ELECTROMATE AI — Global Styles
+   ============================================ */
+
+/* Root variables */
+:root {
+  --em-cyan: #00D4FF;
+  --em-purple: #6C63FF;
+  --em-green: #00FF88;
+  --em-black: #0A0A0F;
+  --em-dark: #1A1A2E;
+}
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--em-black);
+  color: #ffffff;
+  font-family: 'Exo 2', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.6);
+}
+
+/* Text selection */
+::selection {
+  background: rgba(0, 212, 255, 0.25);
+  color: #fff;
+}
+
+/* Smooth transitions */
+* {
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+/* Markdown table styles */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prose th {
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--em-cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+}
+
+.prose td {
+  border-bottom: 1px solid rgba(42, 42, 74, 0.5);
+}
+
+/* Focus ring */
+input:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 1px solid rgba(0, 212, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Date input color fix */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(0.6);
+  cursor: pointer;
+}
+
+/* Prose overrides for dark theme */
+.prose {
+  color: #d1d5db;
+  max-width: none;
+}
+
+.prose strong {
+  color: var(--em-cyan);
+}
+
+.prose a {
+  color: var(--em-purple);
+  text-decoration: none;
+}
+
+.prose a:hover {
+  color: var(--em-cyan);
+}
+
+/* Animation utilities */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.7); }
+}
+
+.glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes circuit-dash {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Loading shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(0, 212, 255, 0.08) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
